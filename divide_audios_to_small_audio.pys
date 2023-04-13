@@ -1,0 +1,41 @@
+# !pip install pydub
+import os
+from astropy.utils.misc import json
+from pydub import AudioSegment
+import json
+
+
+input_path = "/content/drive/MyDrive/audios/input/movie.mp3"
+# create the directory of this name in the output 
+output_folder_name  = "movie"
+
+
+audio_file = AudioSegment.from_file(input_path, format="mp3")
+partN = 1
+json_path = "/content/drive/MyDrive/audios/output/movie.json"
+
+with open(json_path, 'r') as f:
+    my_dict = json.load(f)
+
+k = 0 
+for i in range(len(my_dict)):
+  if my_dict[i]["text"] == " ..." and k == 0:
+    continue
+  start_time = int(my_dict[i]["start"])
+  end_time = int(my_dict[i]["end"])
+
+  chemain = "//content//drive//MyDrive//audios//output//"+output_folder_name+"//"
+ 
+  if k == 0 :
+    start = start_time
+  k += end_time - start_time
+  if k > 7  :
+    end = end_time
+    file_name = output_folder_name+"_partNumber_"+str(partN)+"__start_"+str(start)+"__end_"+str(end)
+    # Split the audio into parts
+    audio_part = audio_file[start * 1000:end * 1000]
+    audio_part.export(chemain+file_name+".wav", format="wav")
+    print(partN)
+    partN += 1
+    k= 0 
+  
