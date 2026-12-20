@@ -12,3 +12,11 @@ These scripts turn a video into audio clips using timestamps from OpenAI Whisper
 Start with a short video and configure FFmpeg for media decoding. Check that the JSON contains `start` and `end` values within the duration of the same MP3 before splitting. The splitter uses the unusual `.pys` extension and contains Python source.
 
 For local processing, skip the S3 step. Never put cloud credentials in the scripts.
+
+## Check clip boundaries
+
+Keep the source audio and its segment JSON together. Listen to the final word of one clip and the first word of the next. If a word is clipped, compare the original fractional timestamps with the integer boundaries used by the splitter.
+
+---
+
+**Topics** · [python](https://github.com/topics/python) · [whisper](https://github.com/topics/whisper) · [audio-processing](https://github.com/topics/audio-processing) · [transcription](https://github.com/topics/transcription) · [moviepy](https://github.com/topics/moviepy)
